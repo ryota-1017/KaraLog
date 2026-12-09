@@ -40,9 +40,9 @@ class SongMatchingHelperTest {
     }
 
     @Test
-    fun popularSongsSeed_hasNoDuplicatesAndContains400Songs() {
+    fun popularSongsSeed_hasNoDuplicatesAndContains500Songs() {
         val seeds = PopularSongsSeed.POPULAR_RANKING_SONGS
-        assertEquals(400, seeds.size)
+        assertEquals(500, seeds.size)
 
         val keys = seeds.map {
             SongMatchingHelper.normalize(it.title) to SongMatchingHelper.normalize(it.artist)

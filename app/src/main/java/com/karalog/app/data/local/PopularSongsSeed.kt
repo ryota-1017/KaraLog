@@ -8,7 +8,7 @@ object PopularSongsSeed {
      * アップデートで曲を追加・更新するたびに +1 すると、
      * 既存ユーザーの端末で自動的に新曲が追加され、既存の登録データ・歌唱記録が移行されます。
      */
-    const val SEED_VERSION = 5
+    const val SEED_VERSION = 6
 
     val POPULAR_RANKING_SONGS = listOf(
         SongEntity(
@@ -762,6 +762,119 @@ object PopularSongsSeed {
         SongEntity(title = "DESIRE -情熱-", artist = "中森明菜", duration = "4:24", genre = "J-POP", stageTag = "CLIMAX"),
         SongEntity(title = "異邦人", artist = "久保田早紀", duration = "3:44", genre = "J-POP", stageTag = "BEST"),
         SongEntity(title = "天城越え", artist = "石川さゆり", duration = "4:44", genre = "演歌", stageTag = "CLIMAX"),
-        SongEntity(title = "津軽海峡・冬景色", artist = "石川さゆり", duration = "3:44", genre = "演歌", stageTag = "BEST")
+        SongEntity(title = "津軽海峡・冬景色", artist = "石川さゆり", duration = "3:44", genre = "演歌", stageTag = "BEST"),
+
+        // ====== v2.5.0 追加：ヒップホップ・盛り上げ曲・邦ロック・女性ボーカル・ジブリ/デュエット・国民的名曲 100曲 (計500曲) ======
+        // --- ヒップホップ・ラップ・レゲエ・盛り上げ曲 (15曲) ---
+        SongEntity(title = "韻波句徒", artist = "CHEHON", duration = "3:29", genre = "レゲエ", stageTag = "CLIMAX"),
+        SongEntity(title = "チャンピオンロード", artist = "CHEHON", duration = "3:47", genre = "レゲエ", stageTag = "CLIMAX"),
+        SongEntity(title = "かつて天才だった俺たちへ", artist = "Creepy Nuts", duration = "4:08", genre = "ヒップホップ", stageTag = "CLIMAX"),
+        SongEntity(title = "よふかしのうた", artist = "Creepy Nuts", duration = "4:05", genre = "ヒップホップ", stageTag = "WARMUP"),
+        SongEntity(title = "合法的トビ方ノススメ", artist = "Creepy Nuts", duration = "3:41", genre = "ヒップホップ", stageTag = "CLIMAX"),
+        SongEntity(title = "Kawasaki Drift", artist = "BAD HOP", duration = "3:36", genre = "ヒップホップ", stageTag = "CLIMAX"),
+        SongEntity(title = "ハレンチ", artist = "ちゃんみな", duration = "3:18", genre = "ヒップホップ", stageTag = "BEST"),
+        SongEntity(title = "美人", artist = "ちゃんみな", duration = "2:42", genre = "ヒップホップ", stageTag = "CLIMAX"),
+        SongEntity(title = "NEVER GROW UP", artist = "ちゃんみな", duration = "3:15", genre = "J-POP", stageTag = "BEST"),
+        SongEntity(title = "B級", artist = "ちゃんみな", duration = "2:59", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "GILA GILA", artist = "Awich", duration = "3:47", genre = "ヒップホップ", stageTag = "CLIMAX"),
+        SongEntity(title = "マルシェ", artist = "KICK THE CAN CREW", duration = "4:11", genre = "ヒップホップ", stageTag = "CLIMAX"),
+        SongEntity(title = "楽園ベイベー", artist = "RIP SLYME", duration = "5:05", genre = "ヒップホップ", stageTag = "CLIMAX"),
+        SongEntity(title = "熱帯夜", artist = "RIP SLYME", duration = "4:27", genre = "ヒップホップ", stageTag = "CLIMAX"),
+        SongEntity(title = "イケナイ太陽", artist = "ORANGE RANGE", duration = "4:01", genre = "ロック", stageTag = "CLIMAX"),
+
+        // --- ORANGE RANGE / ケツメイシ / ファンモン / かりゆし58 / 盛り上げ定番 (15曲) ---
+        SongEntity(title = "花", artist = "ORANGE RANGE", duration = "4:14", genre = "J-POP", stageTag = "BEST"),
+        SongEntity(title = "上海ハニー", artist = "ORANGE RANGE", duration = "2:55", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "以心電信", artist = "ORANGE RANGE", duration = "3:46", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "さくら", artist = "ケツメイシ", duration = "5:25", genre = "J-POP", stageTag = "BEST"),
+        SongEntity(title = "友よ 〜 この先もずっと…", artist = "ケツメイシ", duration = "5:17", genre = "J-POP", stageTag = "CLIMAX"),
+        SongEntity(title = "夏の思い出", artist = "ケツメイシ", duration = "6:20", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "ライフイズビューティフル", artist = "ケツメイシ", duration = "6:38", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "あとひとつ", artist = "FUNKY MONKEY BABYS", duration = "5:39", genre = "J-POP", stageTag = "CLIMAX"),
+        SongEntity(title = "ちっぽけな勇気", artist = "FUNKY MONKEY BABYS", duration = "5:09", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "告白", artist = "FUNKY MONKEY BABYS", duration = "4:39", genre = "J-POP", stageTag = "BEST"),
+        SongEntity(title = "アンマー", artist = "かりゆし58", duration = "5:39", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "オワリはじまり", artist = "かりゆし58", duration = "4:29", genre = "J-POP", stageTag = "CLIMAX"),
+        SongEntity(title = "女々しくて", artist = "ゴールデンボンバー", duration = "4:06", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "One Night Carnival", artist = "氣志團", duration = "4:57", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "あつまれ！パーティーピーポー", artist = "ヤバイTシャツ屋さん", duration = "3:22", genre = "ロック", stageTag = "CLIMAX"),
+
+        // --- 邦ロック・パンク・ミクスチャー追加定番 (20曲) ---
+        SongEntity(title = "TRAIN-TRAIN", artist = "THE BLUE HEARTS", duration = "3:48", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "情熱の薔薇", artist = "THE BLUE HEARTS", duration = "2:55", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "夢", artist = "THE BLUE HEARTS", duration = "2:29", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "1000のバイオリン", artist = "THE BLUE HEARTS", duration = "3:47", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "ガッツだぜ!!", artist = "ウルフルズ", duration = "3:43", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "ええねん", artist = "ウルフルズ", duration = "4:34", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "できっこないを やらなくちゃ", artist = "サンボマスター", duration = "3:34", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "世界はそれを愛と呼ぶんだぜ", artist = "サンボマスター", duration = "4:43", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "ジターバグ", artist = "ELLEGARDEN", duration = "3:17", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "Missing", artist = "ELLEGARDEN", duration = "3:23", genre = "ロック", stageTag = "BEST"),
+        SongEntity(title = "風の日", artist = "ELLEGARDEN", duration = "4:11", genre = "ロック", stageTag = "WARMUP"),
+        SongEntity(title = "swim", artist = "04 Limited Sazabys", duration = "3:26", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "不可逆リプレイス", artist = "MY FIRST STORY", duration = "3:51", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "I'm a mess", artist = "MY FIRST STORY", duration = "4:14", genre = "ロック", stageTag = "BEST"),
+        SongEntity(title = "Fly Again", artist = "MAN WITH A MISSION", duration = "4:12", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "絆ノ奇跡", artist = "MAN WITH A MISSION × milet", duration = "3:43", genre = "アニソン", stageTag = "CLIMAX"),
+        SongEntity(title = "CORE PRIDE", artist = "UVERworld", duration = "4:17", genre = "アニソン", stageTag = "CLIMAX"),
+        SongEntity(title = "君の好きなうた", artist = "UVERworld", duration = "4:17", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "儚くも永久のカナシ", artist = "UVERworld", duration = "4:09", genre = "アニソン", stageTag = "CLIMAX"),
+        SongEntity(title = "名前を呼ぶよ", artist = "SUPER BEAVER", duration = "4:30", genre = "ロック", stageTag = "BEST"),
+
+        // --- 女性ボーカル・バンド・アイドル・最新J-POP (20曲) ---
+        SongEntity(title = "恋風", artist = "幾田りら", duration = "3:20", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "レンズ", artist = "幾田りら", duration = "3:53", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "inside you", artist = "milet", duration = "3:43", genre = "J-POP", stageTag = "BEST"),
+        SongEntity(title = "us", artist = "milet", duration = "4:16", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "more than words", artist = "羊文学", duration = "4:58", genre = "ロック", stageTag = "BEST"),
+        SongEntity(title = "キャラクター", artist = "緑黄色社会", duration = "4:11", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "サマータイムシンデレラ", artist = "緑黄色社会", duration = "3:48", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "明日も", artist = "SHISHAMO", duration = "6:08", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "君と夏フェス", artist = "SHISHAMO", duration = "3:45", genre = "ロック", stageTag = "CLIMAX"),
+        SongEntity(title = "シャングリラ", artist = "チャットモンチー", duration = "3:18", genre = "ロック", stageTag = "WARMUP"),
+        SongEntity(title = "瞬間センチメンタル", artist = "SCANDAL", duration = "3:45", genre = "アニソン", stageTag = "CLIMAX"),
+        SongEntity(title = "ポリリズム", artist = "Perfume", duration = "4:09", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "チョコレイト・ディスコ", artist = "Perfume", duration = "3:46", genre = "J-POP", stageTag = "CLIMAX"),
+        SongEntity(title = "つけまつける", artist = "きゃりーぱみゅぱみゅ", duration = "4:18", genre = "J-POP", stageTag = "CLIMAX"),
+        SongEntity(title = "ファッションモンスター", artist = "きゃりーぱみゅぱみゅ", duration = "4:37", genre = "J-POP", stageTag = "CLIMAX"),
+        SongEntity(title = "インフルエンサー", artist = "乃木坂46", duration = "4:30", genre = "アイドル", stageTag = "CLIMAX"),
+        SongEntity(title = "シンクロニシティ", artist = "乃木坂46", duration = "4:14", genre = "アイドル", stageTag = "BEST"),
+        SongEntity(title = "おひとりさま天国", artist = "乃木坂46", duration = "4:15", genre = "アイドル", stageTag = "CLIMAX"),
+        SongEntity(title = "キュン", artist = "日向坂46", duration = "4:58", genre = "アイドル", stageTag = "WARMUP"),
+        SongEntity(title = "絶対アイドル辞めないで", artist = "=LOVE", duration = "3:59", genre = "アイドル", stageTag = "CLIMAX"),
+
+        // --- デュエット・ディズニー・ジブリ・国民的アニメ定番 (15曲) ---
+        SongEntity(title = "渋谷で5時", artist = "鈴木雅之 & 菊池桃子", duration = "4:20", genre = "デュエット", stageTag = "WARMUP"),
+        SongEntity(title = "ロンリー・チャップリン", artist = "鈴木聖美 with Rats&Star", duration = "4:52", genre = "デュエット", stageTag = "BEST"),
+        SongEntity(title = "3年目の浮気", artist = "ヒロシ&キーボー", duration = "3:36", genre = "デュエット", stageTag = "WARMUP"),
+        SongEntity(title = "愛が生まれた日", artist = "藤谷美和子・大内義昭", duration = "4:50", genre = "デュエット", stageTag = "BEST"),
+        SongEntity(title = "ホール・ニュー・ワールド", artist = "中村倫也 & 木下晴香", duration = "2:41", genre = "ディズニー", stageTag = "BEST"),
+        SongEntity(title = "とびら開けて", artist = "神田沙也加 & 津田英佑", duration = "2:06", genre = "ディズニー", stageTag = "CLIMAX"),
+        SongEntity(title = "ありのままで", artist = "松たか子", duration = "3:44", genre = "ディズニー", stageTag = "CLIMAX"),
+        SongEntity(title = "カントリー・ロード", artist = "本名陽子", duration = "4:24", genre = "ジブリ", stageTag = "WARMUP"),
+        SongEntity(title = "君をのせて", artist = "井上あずみ", duration = "3:18", genre = "ジブリ", stageTag = "BEST"),
+        SongEntity(title = "さんぽ", artist = "井上あずみ", duration = "2:44", genre = "ジブリ", stageTag = "WARMUP"),
+        SongEntity(title = "となりのトトロ", artist = "井上あずみ", duration = "4:16", genre = "ジブリ", stageTag = "WARMUP"),
+        SongEntity(title = "もののけ姫", artist = "米良美一", duration = "3:32", genre = "ジブリ", stageTag = "BEST"),
+        SongEntity(title = "いつも何度でも", artist = "木村弓", duration = "3:35", genre = "ジブリ", stageTag = "WARMUP"),
+        SongEntity(title = "世界の約束", artist = "倍賞千恵子", duration = "4:23", genre = "ジブリ", stageTag = "BEST"),
+        SongEntity(title = "夢をかなえてドラえもん", artist = "mao", duration = "4:06", genre = "アニソン", stageTag = "WARMUP"),
+
+        // --- 国民的バラード・J-POP追加名曲 (15曲) ---
+        SongEntity(title = "アイ", artist = "秦基博", duration = "4:35", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "全力少年", artist = "スキマスイッチ", duration = "4:34", genre = "J-POP", stageTag = "CLIMAX"),
+        SongEntity(title = "ボクノート", artist = "スキマスイッチ", duration = "5:47", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "POP STAR", artist = "平井堅", duration = "4:40", genre = "J-POP", stageTag = "CLIMAX"),
+        SongEntity(title = "大きな古時計", artist = "平井堅", duration = "4:14", genre = "バラード", stageTag = "WARMUP"),
+        SongEntity(title = "SUN", artist = "星野源", duration = "4:01", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "アイデア", artist = "星野源", duration = "4:41", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "喜劇", artist = "星野源", duration = "3:50", genre = "J-POP", stageTag = "WARMUP"),
+        SongEntity(title = "不思議", artist = "星野源", duration = "4:50", genre = "J-POP", stageTag = "BEST"),
+        SongEntity(title = "さくら (独唱)", artist = "森山直太朗", duration = "4:34", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "涙そうそう", artist = "夏川りみ", duration = "4:19", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "未来へ", artist = "Kiroro", duration = "5:31", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "長い間", artist = "Kiroro", duration = "4:39", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "いつか", artist = "ゆず", duration = "5:18", genre = "バラード", stageTag = "BEST"),
+        SongEntity(title = "サヨナラバス", artist = "ゆず", duration = "3:44", genre = "J-POP", stageTag = "WARMUP")
     )
 }
