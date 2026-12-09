@@ -8,7 +8,7 @@ object PopularSongsSeed {
      * アップデートで曲を追加・更新するたびに +1 すると、
      * 既存ユーザーの端末で自動的に新曲が追加され、既存の登録データ・歌唱記録が移行されます。
      */
-    const val SEED_VERSION = 8
+    const val SEED_VERSION = 9
 
     val POPULAR_RANKING_SONGS = listOf(
         SongEntity(
@@ -1198,5 +1198,5 @@ object PopularSongsSeed {
         SongEntity(title = "酒よ", artist = "吉幾三", duration = "4:16", genre = "演歌", stageTag = "BEST"),
         SongEntity(title = "雪國", artist = "吉幾三", duration = "4:37", genre = "演歌", stageTag = "BEST"),
         SongEntity(title = "川の流れのように", artist = "美空ひばり", duration = "4:56", genre = "演歌", stageTag = "BEST")
-    )
+    ) + PopularSongsSeedExtra.songsV280() + PopularSongsSeedExtra2.songsV280Extra()
 }
