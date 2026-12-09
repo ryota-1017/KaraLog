@@ -36,7 +36,7 @@
 - **ヘッダーの「Finishロゴ」**: 設定ロゴの左隣からいつでも本日のセッションを終了・サマリー確認可能。
 - **深夜3時の自動セッションリセット**: 深夜3時（3:00 AM）を跨ぐと自動でセッションが締め切られ、退室忘れを防止（設定からON/OFF可能）。
 - **YouTube Music / Spotify 原曲試聴連携**: 1タップで原曲・公式PVをアプリ内から起動。
-- **人気ランキング定番35曲のプリセット登録**: 怪獣の花唄、ドライフラワー、残酷な天使のテーゼ等の人気曲を初期搭載。
+- **人気ランキング定番135曲のプリセット登録**: 怪獣の花唄、ケセラセラ、幾億光年、はいよろこんで、夜に駆ける、366日など最新ヒットから定番J-POPまで135曲を初期搭載。アップデート時の既存記録自動移行にも対応。
 - **キー・予約番号メモ**: 曲ごとに自分に合ったキー（`±0`, `+2`, `-1`）やデンモク予約番号を記録。
 - **スマートテンキー採点入力**: `94821` と打つだけで自動的に `94.821` にフォーマットされる快速入力。
 - **DAM / JOYSOUND 対応フラグ**: 機種ごとの配信状況や採点結果をスマートに管理。
@@ -49,7 +49,7 @@
 ---
 
 ## 📲 ダウンロード（Obtainium 対応）
-- **最新バージョン**: [KaraLog v2.1.0 (APK)](https://github.com/ryota-1017/KaraLog/releases/download/v2.1.0/KaraLog-v2.1.0.apk)
+- **最新バージョン**: [KaraLog v2.2.0 (APK)](https://github.com/ryota-1017/KaraLog/releases/download/v2.2.0/KaraLog-v2.2.0.apk)
 - GitHub Releases: [Releases 一覧](https://github.com/ryota-1017/KaraLog/releases)
 
 [Obtainium](https://github.com/ImranR98/Obtainium) に本リポジトリの URL (`https://github.com/ryota-1017/KaraLog`) を登録することで、ワンタップでインストールおよび自動更新が可能です。

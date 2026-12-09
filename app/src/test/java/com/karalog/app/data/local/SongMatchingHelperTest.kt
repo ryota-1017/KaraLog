@@ -40,6 +40,17 @@ class SongMatchingHelperTest {
     }
 
     @Test
+    fun popularSongsSeed_hasNoDuplicatesAndContains135Songs() {
+        val seeds = PopularSongsSeed.POPULAR_RANKING_SONGS
+        assertEquals(135, seeds.size)
+
+        val keys = seeds.map {
+            SongMatchingHelper.normalize(it.title) to SongMatchingHelper.normalize(it.artist)
+        }
+        assertEquals("Seed list must not contain duplicate songs", keys.size, keys.toSet().size)
+    }
+
+    @Test
     fun isSameSong_doesNotMergeDifferentArtistsWithSameTitle() {
         val seed = SongEntity(title = "HANABI", artist = "Mr.Children")
         val otherArtistSong = SongEntity(title = "HANABI", artist = "浜崎あゆみ")
