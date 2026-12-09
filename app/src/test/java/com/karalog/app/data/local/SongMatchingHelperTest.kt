@@ -40,14 +40,19 @@ class SongMatchingHelperTest {
     }
 
     @Test
-    fun popularSongsSeed_hasNoDuplicatesAndContains1500Songs() {
+    fun popularSongsSeed_hasNoDuplicatesAndContains2000Songs() {
         val seeds = PopularSongsSeed.POPULAR_RANKING_SONGS
-        assertEquals(1500, seeds.size)
+        assertEquals(2000, seeds.size)
 
-        val keys = seeds.map {
-            SongMatchingHelper.normalize(it.title) to SongMatchingHelper.normalize(it.artist)
+        val seen = mutableSetOf<Pair<String, String>>()
+        val duplicates = mutableListOf<String>()
+        for (song in seeds) {
+            val key = SongMatchingHelper.normalize(song.title) to SongMatchingHelper.normalize(song.artist)
+            if (!seen.add(key)) {
+                duplicates.add("${song.title} / ${song.artist}")
+            }
         }
-        assertEquals("Seed list must not contain duplicate songs", keys.size, keys.toSet().size)
+        assertTrue("Duplicate songs found: $duplicates", duplicates.isEmpty())
     }
 
     @Test
