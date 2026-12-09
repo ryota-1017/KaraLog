@@ -1,5 +1,6 @@
 ﻿package com.karalog.app.ui.screens.home
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,6 +18,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -25,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import com.karalog.app.data.local.entity.SongEntity
 import com.karalog.app.data.model.SingingRecordWithSong
 import com.karalog.app.data.model.SongWithStats
+import com.karalog.app.ui.components.SongArtworkBadge
 import com.karalog.app.ui.components.SongCard
 import com.karalog.app.ui.components.StoriesActionTray
 import com.karalog.app.ui.theme.*
@@ -58,6 +62,96 @@ fun HomeScreen(
             .background(BgPrimary),
         contentPadding = PaddingValues(bottom = 90.dp)
     ) {
+        // 0. Premium Karaoke Studio Dashboard Hero Card
+        item {
+            val bestScore = rankingRecords.maxOfOrNull { it.record.score }
+            val bestScoreStr = bestScore?.let { String.format("%.1f", it) } ?: "-"
+
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = Color.Transparent,
+                shadowElevation = 6.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(
+                                    Color(0xFF4338CA),
+                                    Color(0xFF6D28D9),
+                                    Color(0xFF7E22CE)
+                                )
+                            )
+                        )
+                        .padding(horizontal = 18.dp, vertical = 16.dp)
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    text = "MY KARAOKE STUDIO",
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.6.sp,
+                                    color = Color.White.copy(alpha = 0.72f)
+                                )
+                                Text(
+                                    text = "今夜の一曲を見つけよう",
+                                    fontSize = 17.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Color.White,
+                                    modifier = Modifier.padding(top = 2.dp)
+                                )
+                            }
+
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = Color.White.copy(alpha = 0.18f),
+                                onClick = onSearchClick
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Search,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                    Text(
+                                        text = "曲を探す",
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White
+                                    )
+                                }
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            HeroStatItem(label = "収録曲", value = "${recommendedSongs.size}")
+                            HeroStatItem(label = "キープ", value = "${keptSongs.size}")
+                            HeroStatItem(label = "歌唱数", value = "${rankingRecords.size}")
+                            HeroStatItem(label = "自己ベスト", value = bestScoreStr, highlight = bestScore != null)
+                        }
+                    }
+                }
+            }
+        }
+
         // 1. 3D Circular Action Tray
         item {
             StoriesActionTray(
@@ -408,41 +502,34 @@ fun HomeScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        // Rank Circle Badge
+                        // Rank Circle Badge (Gold / Silver / Bronze)
+                        val rankBg = when (rank) {
+                            1 -> AccentGold
+                            2 -> Color(0xFF94A3B8)
+                            3 -> Color(0xFFB45309)
+                            else -> BgSecondary
+                        }
                         Surface(
                             shape = CircleShape,
-                            color = if (rank == 1) TextMain else BgSecondary,
-                            modifier = Modifier
-                                .size(28.dp)
-                                .border(1.dp, if (rank == 1) TextMain else CardBorder, CircleShape)
+                            color = rankBg,
+                            border = if (rank <= 3) null else BorderStroke(1.dp, CardBorder),
+                            modifier = Modifier.size(30.dp)
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Text(
                                     text = "$rank",
                                     fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = if (rank == 1) BgPrimary else TextMain
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = if (rank <= 3) Color.White else TextMain
                                 )
                             }
                         }
 
-                        // Thumbnail
-                        Surface(
-                            shape = RoundedCornerShape(12.dp),
-                            color = BgSecondary,
-                            modifier = Modifier
-                                .size(46.dp)
-                                .border(1.dp, CardBorder, RoundedCornerShape(12.dp))
-                        ) {
-                            Box(contentAlignment = Alignment.Center) {
-                                Icon(
-                                    imageVector = Icons.Default.MusicNote,
-                                    contentDescription = null,
-                                    tint = IconInactive,
-                                    modifier = Modifier.size(22.dp)
-                                )
-                            }
-                        }
+                        SongArtworkBadge(
+                            title = item.songTitle,
+                            genre = if (rank == 1) "洋楽" else "J-POP",
+                            sizeDp = 44
+                        )
 
                         Column(modifier = Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -505,5 +592,28 @@ fun HomeScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun HeroStatItem(
+    label: String,
+    value: String,
+    highlight: Boolean = false
+) {
+    Column(horizontalAlignment = Alignment.Start) {
+        Text(
+            text = label,
+            fontSize = 10.sp,
+            color = Color.White.copy(alpha = 0.7f),
+            fontWeight = FontWeight.Medium
+        )
+        Text(
+            text = value,
+            fontSize = 17.sp,
+            fontWeight = FontWeight.Black,
+            fontFamily = FontFamily.Monospace,
+            color = if (highlight) Color(0xFFFDE68A) else Color.White
+        )
     }
 }

@@ -1,10 +1,12 @@
 ﻿package com.karalog.app.ui.screens.history
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +18,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -36,13 +39,30 @@ fun HistoryScreen(
 ) {
     val context = LocalContext.current
     var selectedTab by remember { mutableStateOf("SESSION") } // "SESSION" or "ALL"
+    var historyFilter by remember { mutableStateOf("ALL") } // ALL, HIGH90, DAM, JOY
+    var historySort by remember { mutableStateOf("DATE_DESC") } // DATE_DESC, SCORE_DESC, SCORE_ASC
     val dateFormat = SimpleDateFormat("yyyy.MM.dd HH:mm", Locale.JAPAN)
 
-    val displayedRecords = remember(records, selectedTab, sessionStartTime) {
-        if (selectedTab == "SESSION") {
+    val displayedRecords = remember(records, selectedTab, sessionStartTime, historyFilter, historySort) {
+        val base = if (selectedTab == "SESSION") {
             records.filter { it.record.date >= sessionStartTime }
         } else {
             records
+        }
+        val filtered = base.filter { item ->
+            when (historyFilter) {
+                "HIGH90" -> item.record.score >= 90.0
+                "DAM" -> item.record.machineType.contains("DAM", ignoreCase = true) ||
+                    item.record.machineType.contains("精密採点")
+                "JOY" -> item.record.machineType.contains("JOY", ignoreCase = true) ||
+                    item.record.machineType.contains("分析採点")
+                else -> true
+            }
+        }
+        when (historySort) {
+            "SCORE_DESC" -> filtered.sortedByDescending { it.record.score }
+            "SCORE_ASC" -> filtered.sortedBy { it.record.score }
+            else -> filtered.sortedByDescending { it.record.date }
         }
     }
 
@@ -56,7 +76,7 @@ fun HistoryScreen(
             .fillMaxSize()
             .background(BgPrimary)
     ) {
-        // Tab Selector & Share Button (Rounded 3D Pills)
+        // Tab Selector & Share Button (Clean Accent Pills)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -69,16 +89,15 @@ fun HistoryScreen(
                     val isSel = selectedTab == tabCode
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = if (isSel) TextMain else CardBg,
+                        color = if (isSel) AccentPrimary else CardBg,
+                        border = if (isSel) null else BorderStroke(1.dp, CardBorder),
                         shadowElevation = if (isSel) 2.dp else 1.dp,
-                        modifier = Modifier
-                            .border(1.dp, if (isSel) TextMain else CardBorder, RoundedCornerShape(16.dp))
-                            .clickable { selectedTab = tabCode }
+                        onClick = { selectedTab = tabCode }
                     ) {
                         Text(
                             text = label,
                             fontSize = 12.sp,
-                            color = if (isSel) BgPrimary else TextSub,
+                            color = if (isSel) Color.White else TextSub,
                             fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                         )
@@ -89,26 +108,78 @@ fun HistoryScreen(
             if (selectedTab == "SESSION" && displayedRecords.isNotEmpty()) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = CardBg,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier
-                        .border(1.dp, CardBorder, RoundedCornerShape(16.dp))
-                        .clickable {
-                            ShareCardHelper.generateAndShareSetlist(
-                                context = context,
-                                records = displayedRecords,
-                                sessionDate = sessionStartTime
-                            )
-                        }
+                    color = AccentSoft,
+                    border = BorderStroke(1.dp, AccentPrimary.copy(alpha = 0.35f)),
+                    onClick = {
+                        ShareCardHelper.generateAndShareSetlist(
+                            context = context,
+                            records = displayedRecords,
+                            sessionDate = sessionStartTime
+                        )
+                    }
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Icon(Icons.Default.Share, contentDescription = null, tint = TextMain, modifier = Modifier.size(13.dp))
-                        Text("セトリ共有", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
+                        Icon(Icons.Default.Share, contentDescription = null, tint = AccentPrimary, modifier = Modifier.size(13.dp))
+                        Text("セトリ共有", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = AccentPrimary)
                     }
+                }
+            }
+        }
+
+        // 履歴フィルター ＆ 並び替えバー
+        LazyRow(
+            contentPadding = PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(bottom = 6.dp)
+        ) {
+            val sortOptions = listOf(
+                "DATE_DESC" to "新しい順",
+                "SCORE_DESC" to "高スコア順",
+                "SCORE_ASC" to "低スコア順"
+            )
+            items(sortOptions) { (code, label) ->
+                val isSel = historySort == code
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (isSel) TextMain else CardBg,
+                    border = if (isSel) null else BorderStroke(1.dp, CardBorder),
+                    onClick = { historySort = code }
+                ) {
+                    Text(
+                        text = label,
+                        fontSize = 10.sp,
+                        fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
+                        color = if (isSel) BgPrimary else TextSub,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
+                }
+            }
+
+            val filterOptions = listOf(
+                "ALL" to "全記録",
+                "HIGH90" to "90点以上",
+                "DAM" to "DAM",
+                "JOY" to "JOYSOUND"
+            )
+            items(filterOptions) { (code, label) ->
+                val isSel = historyFilter == code
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = if (isSel) AccentPrimary else BgSecondary,
+                    border = if (isSel) null else BorderStroke(1.dp, CardBorder),
+                    onClick = { historyFilter = code }
+                ) {
+                    Text(
+                        text = label,
+                        fontSize = 10.sp,
+                        fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
+                        color = if (isSel) Color.White else TextSub,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                    )
                 }
             }
         }

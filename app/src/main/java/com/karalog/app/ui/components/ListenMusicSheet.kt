@@ -19,9 +19,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.karalog.app.data.local.entity.SongEntity
 import com.karalog.app.ui.theme.*
 import com.karalog.app.util.HapticHelper
 import com.karalog.app.util.IntentHelper
+
+@Composable
+fun ListenMusicSheet(
+    song: SongEntity,
+    onDismiss: () -> Unit
+) {
+    ListenMusicSheet(
+        title = song.title,
+        artist = song.artist,
+        spotifyUrl = song.spotifyUrl,
+        youtubeMusicUrl = song.youtubeMusicUrl,
+        onDismiss = onDismiss
+    )
+}
 
 @Composable
 fun ListenMusicSheet(

@@ -1,8 +1,8 @@
 ﻿package com.karalog.app.ui.components
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -45,12 +45,12 @@ fun BottomNavBar(
         Triple(BottomTab.SETTINGS, Icons.Filled.Tune, Icons.Outlined.Tune)
     )
 
-    val dockBgColor = if (isDark) Color(0xFF16181D) else Color(0xFFFFFFFF)
-    val dockBorderColor = if (isDark) Color(0x38FFFFFF) else Color(0x1F000000)
-    val dockShadowColor = if (isDark) Color(0x8C000000) else Color(0x26000000)
-    val activeIconColor = if (isDark) Color.White else Color(0xFF16181D)
-    val inactiveIconColor = if (isDark) Color(0xFF8E95A5) else Color(0xFF8A92A0)
-    val activePillBg = if (isDark) Color(0xFF282C35) else Color(0xFFEFF2F6)
+    val dockBgColor = if (isDark) Color(0xFF141720) else Color(0xFFFFFFFF)
+    val dockBorderColor = if (isDark) Color(0x2EFFFFFF) else Color(0x1A0E1528)
+    val dockShadowColor = if (isDark) Color(0x99000000) else Color(0x2612182B)
+    val activeIconColor = if (isDark) Color(0xFF818CF8) else Color(0xFF5558F5)
+    val inactiveIconColor = if (isDark) Color(0xFF7B859B) else Color(0xFF8A94A8)
+    val activePillBg = if (isDark) Color(0x2B818CF8) else Color(0x185558F5)
 
     // True Floating Island Dock with subtle transparent backdrop
     Box(
@@ -60,12 +60,12 @@ fun BottomNavBar(
                 Brush.verticalGradient(
                     if (isDark) listOf(
                         Color.Transparent,
-                        Color.Black.copy(alpha = 0.3f),
-                        Color.Black.copy(alpha = 0.85f)
+                        Color(0xFF08090D).copy(alpha = 0.4f),
+                        Color(0xFF08090D).copy(alpha = 0.92f)
                     ) else listOf(
                         Color.Transparent,
-                        Color(0xFFF6F7FA).copy(alpha = 0.3f),
-                        Color(0xFFF6F7FA).copy(alpha = 0.85f)
+                        Color(0xFFF4F6FB).copy(alpha = 0.4f),
+                        Color(0xFFF4F6FB).copy(alpha = 0.92f)
                     )
                 )
             )
@@ -77,20 +77,16 @@ fun BottomNavBar(
         Surface(
             shape = RoundedCornerShape(32.dp),
             color = dockBgColor,
+            border = BorderStroke(1.dp, dockBorderColor),
             shadowElevation = 10.dp,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(60.dp)
+                .height(62.dp)
                 .shadow(
-                    elevation = 10.dp,
+                    elevation = 12.dp,
                     shape = RoundedCornerShape(32.dp),
                     ambientColor = dockShadowColor,
                     spotColor = dockShadowColor
-                )
-                .border(
-                    width = 1.2.dp,
-                    color = dockBorderColor,
-                    shape = RoundedCornerShape(32.dp)
                 )
         ) {
             Row(
@@ -114,7 +110,7 @@ fun BottomNavBar(
 
                     Box(
                         modifier = Modifier
-                            .size(46.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(pillBg)
                             .clickable(
@@ -123,12 +119,26 @@ fun BottomNavBar(
                             ) { onTabSelected(tab) },
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            imageVector = icon,
-                            contentDescription = null,
-                            tint = tint,
-                            modifier = Modifier.size(24.dp)
-                        )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = null,
+                                tint = tint,
+                                modifier = Modifier.size(23.dp)
+                            )
+                            if (isSelected) {
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .size(4.dp)
+                                        .clip(CircleShape)
+                                        .background(activeIconColor)
+                                )
+                            }
+                        }
                     }
                 }
             }
