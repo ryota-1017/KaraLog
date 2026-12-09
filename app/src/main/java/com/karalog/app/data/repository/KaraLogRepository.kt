@@ -105,16 +105,44 @@ class KaraLogRepository(
                 var migratedRecordsCount = 0
                 val migratedIdMap = mutableMapOf<Long, SongEntity>()
                 val consumedOldIds = mutableSetOf<Long>()
+                val songsToBulkInsert = mutableListOf<SongEntity>()
+
+                // 3,000曲超でも高速に照合できるよう、既存曲を正規化キーで事前インデックス化
+                val byNormTitle = mutableMapOf<String, MutableList<SongEntity>>()
+                val byBaseTitle = mutableMapOf<String, MutableList<SongEntity>>()
+                val bySpotifyUrl = mutableMapOf<String, MutableList<SongEntity>>()
+                val byYtUrl = mutableMapOf<String, MutableList<SongEntity>>()
+
+                for (existing in activeSongs) {
+                    val normT = SongMatchingHelper.normalize(existing.title)
+                    if (normT.isNotEmpty()) byNormTitle.getOrPut(normT) { mutableListOf() }.add(existing)
+                    val baseT = SongMatchingHelper.normalizeBase(existing.title)
+                    if (baseT.isNotEmpty()) byBaseTitle.getOrPut(baseT) { mutableListOf() }.add(existing)
+                    val spUrl = SongMatchingHelper.normalizeUrl(existing.spotifyUrl)
+                    if (spUrl.isNotEmpty()) bySpotifyUrl.getOrPut(spUrl) { mutableListOf() }.add(existing)
+                    val ytUrl = SongMatchingHelper.normalizeUrl(existing.youtubeMusicUrl)
+                    if (ytUrl.isNotEmpty()) byYtUrl.getOrPut(ytUrl) { mutableListOf() }.add(existing)
+                }
 
                 for (seedSong in seedSongs) {
-                    val matchedSongs = activeSongs.filter { existing ->
+                    val candidates = linkedSetOf<SongEntity>()
+                    val seedNormT = SongMatchingHelper.normalize(seedSong.title)
+                    if (seedNormT.isNotEmpty()) byNormTitle[seedNormT]?.let { candidates.addAll(it) }
+                    val seedBaseT = SongMatchingHelper.normalizeBase(seedSong.title)
+                    if (seedBaseT.isNotEmpty()) byBaseTitle[seedBaseT]?.let { candidates.addAll(it) }
+                    val seedSpUrl = SongMatchingHelper.normalizeUrl(seedSong.spotifyUrl)
+                    if (seedSpUrl.isNotEmpty()) bySpotifyUrl[seedSpUrl]?.let { candidates.addAll(it) }
+                    val seedYtUrl = SongMatchingHelper.normalizeUrl(seedSong.youtubeMusicUrl)
+                    if (seedYtUrl.isNotEmpty()) byYtUrl[seedYtUrl]?.let { candidates.addAll(it) }
+
+                    val matchedSongs = candidates.filter { existing ->
                         existing.id !in consumedOldIds &&
                             SongMatchingHelper.isSameSong(existing, seedSong)
                     }
 
                     when {
                         matchedSongs.isEmpty() -> {
-                            songDao.insertSong(seedSong.copy(id = 0))
+                            songsToBulkInsert.add(seedSong.copy(id = 0))
                             addedCount++
                         }
 
@@ -141,6 +169,10 @@ class KaraLogRepository(
                             migratedSongsCount++
                         }
                     }
+                }
+
+                if (songsToBulkInsert.isNotEmpty()) {
+                    songDao.insertSongs(songsToBulkInsert)
                 }
 
                 SeedSyncResult(

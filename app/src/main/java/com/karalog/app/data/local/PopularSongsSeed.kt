@@ -8,7 +8,7 @@ object PopularSongsSeed {
      * アップデートで曲を追加・更新するたびに +1 すると、
      * 既存ユーザーの端末で自動的に新曲が追加され、既存の登録データ・歌唱記録が移行されます。
      */
-    const val SEED_VERSION = 12
+    const val SEED_VERSION = 13
 
     val POPULAR_RANKING_SONGS = listOf(
         SongEntity(
@@ -1204,5 +1204,7 @@ object PopularSongsSeed {
         PopularSongsSeedExtra4.songsV300PartA() +
         PopularSongsSeedExtra5.songsV300PartB() +
         PopularSongsSeedExtra6.songsV310PartA() +
-        PopularSongsSeedExtra7.songsV310PartB()
+        PopularSongsSeedExtra7.songsV310PartB() +
+        PopularSongsSeedExtra8.songsV320PartA() +
+        PopularSongsSeedExtra9.songsV320PartB()
 }
