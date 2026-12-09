@@ -1,8 +1,11 @@
 ﻿package com.karalog.app.data.repository
 
+import androidx.room.withTransaction
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.karalog.app.data.local.KaraLogDatabase
 import com.karalog.app.data.local.PopularSongsSeed
+import com.karalog.app.data.local.SongMatchingHelper
 import com.karalog.app.data.local.dao.SingingRecordDao
 import com.karalog.app.data.local.dao.SongDao
 import com.karalog.app.data.local.entity.SingingRecordEntity
@@ -13,9 +16,20 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 
+data class SeedSyncResult(
+    val addedCount: Int = 0,
+    val migratedSongsCount: Int = 0,
+    val migratedRecordsCount: Int = 0,
+    val migratedIdMap: Map<Long, SongEntity> = emptyMap()
+) {
+    val hasChanges: Boolean
+        get() = addedCount > 0 || migratedSongsCount > 0
+}
+
 class KaraLogRepository(
     private val songDao: SongDao,
-    private val recordDao: SingingRecordDao
+    private val recordDao: SingingRecordDao,
+    private val database: KaraLogDatabase? = null
 ) {
     val songsFlow: Flow<List<SongEntity>> = songDao.getAllActiveSongs()
     val keptSongsFlow: Flow<List<SongEntity>> = songDao.getKeptSongs()
@@ -64,18 +78,85 @@ class KaraLogRepository(
     suspend fun updateDefaultKey(songId: Long, key: Int) = songDao.updateDefaultKey(songId, key)
 
     suspend fun seedPopularSongsIfNeeded(force: Boolean = false): Int {
-        val currentSongs = songsFlow.first()
-        if (!force && currentSongs.size >= 15) return 0
+        val result = syncPopularSongs(
+            seedSongs = PopularSongsSeed.POPULAR_RANKING_SONGS,
+            force = force
+        )
+        return result.addedCount
+    }
 
-        var addedCount = 0
-        PopularSongsSeed.POPULAR_RANKING_SONGS.forEach { seedSong ->
-            val existing = songDao.getSongByTitleAndArtist(seedSong.title, seedSong.artist)
-            if (existing == null) {
-                songDao.insertSong(seedSong)
-                addedCount++
+    /**
+     * アップデートで追加・更新されたプリセット曲 [seedSongs] をライブラリに同期する。
+     * すでにユーザーが手動登録していた同一楽曲（表記揺れ・アーティスト未入力含む）が見つかった場合は、
+     * 新しいプリセット曲データを作成し、旧曲の歌唱記録（singing_records）およびユーザー設定
+     * （キー・キープ・メモ・リンク等）をすべて新曲データへ安全に移行した上で旧曲を削除する。
+     */
+    suspend fun syncPopularSongs(
+        seedSongs: List<SongEntity> = PopularSongsSeed.POPULAR_RANKING_SONGS,
+        force: Boolean = true
+    ): SeedSyncResult {
+        val executeSync: suspend () -> SeedSyncResult = {
+            val activeSongs = songDao.getAllActiveSongsOnce()
+            if (!force && activeSongs.size >= 15) {
+                SeedSyncResult()
+            } else {
+                var addedCount = 0
+                var migratedSongsCount = 0
+                var migratedRecordsCount = 0
+                val migratedIdMap = mutableMapOf<Long, SongEntity>()
+                val consumedOldIds = mutableSetOf<Long>()
+
+                for (seedSong in seedSongs) {
+                    val matchedSongs = activeSongs.filter { existing ->
+                        existing.id !in consumedOldIds &&
+                            SongMatchingHelper.isSameSong(existing, seedSong)
+                    }
+
+                    when {
+                        matchedSongs.isEmpty() -> {
+                            songDao.insertSong(seedSong.copy(id = 0))
+                            addedCount++
+                        }
+
+                        matchedSongs.size == 1 &&
+                            SongMatchingHelper.isAlreadyUpToDate(matchedSongs.first(), seedSong) -> {
+                            consumedOldIds.add(matchedSongs.first().id)
+                        }
+
+                        else -> {
+                            // ユーザー設定を引き継いだ新しいシード曲データを挿入
+                            val mergedSong = SongMatchingHelper.mergeUserSongsIntoSeed(seedSong, matchedSongs)
+                            val newSongId = songDao.insertSong(mergedSong.copy(id = 0))
+                            val insertedSong = mergedSong.copy(id = newSongId)
+
+                            // すべての旧曲に紐づく歌唱記録を新曲IDへ移行してから旧曲を削除
+                            // （ForeignKey.CASCADE による記録消失を防ぐため必ず移行→削除の順で実行）
+                            for (oldSong in matchedSongs) {
+                                val movedRecords = recordDao.migrateSongId(oldSong.id, newSongId)
+                                migratedRecordsCount += movedRecords
+                                songDao.deletePermanently(oldSong.id)
+                                consumedOldIds.add(oldSong.id)
+                                migratedIdMap[oldSong.id] = insertedSong
+                            }
+                            migratedSongsCount++
+                        }
+                    }
+                }
+
+                SeedSyncResult(
+                    addedCount = addedCount,
+                    migratedSongsCount = migratedSongsCount,
+                    migratedRecordsCount = migratedRecordsCount,
+                    migratedIdMap = migratedIdMap
+                )
             }
         }
-        return addedCount
+
+        return if (database != null) {
+            database.withTransaction { executeSync() }
+        } else {
+            executeSync()
+        }
     }
 
     suspend fun saveOrMergeSong(song: SongEntity): SongEntity {

@@ -6,5 +6,5 @@ import com.karalog.app.data.repository.KaraLogRepository
 
 class KaraLogApplication : Application() {
     val database by lazy { KaraLogDatabase.getDatabase(this) }
-    val repository by lazy { KaraLogRepository(database.songDao(), database.singingRecordDao()) }
+    val repository by lazy { KaraLogRepository(database.songDao(), database.singingRecordDao(), database) }
 }

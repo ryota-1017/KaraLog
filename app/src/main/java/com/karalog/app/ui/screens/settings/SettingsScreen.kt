@@ -249,9 +249,9 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column {
-                            Text("カラオケ人気定番曲 (35曲) を一括追加", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
-                            Text("怪獣の花唄、ドライフラワー、残酷な天使のテーゼ等の人気曲を登録", fontSize = 11.sp, color = TextSub, modifier = Modifier.padding(top = 2.dp))
+                        Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                            Text("カラオケ人気定番曲を一括追加・データ移行", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextMain)
+                            Text("未登録の人気曲を追加し、既存の登録曲・歌唱記録も自動で引き継ぎます", fontSize = 11.sp, color = TextSub, modifier = Modifier.padding(top = 2.dp))
                         }
                         Surface(
                             shape = RoundedCornerShape(12.dp),

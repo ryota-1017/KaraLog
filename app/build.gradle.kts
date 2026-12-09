@@ -13,8 +13,8 @@ android {
         applicationId = "com.karalog.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 15
-        versionName = "2.0.2"
+        versionCode = 16
+        versionName = "2.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -76,4 +76,5 @@ dependencies {
     implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
+    testImplementation("junit:junit:4.13.2")
 }

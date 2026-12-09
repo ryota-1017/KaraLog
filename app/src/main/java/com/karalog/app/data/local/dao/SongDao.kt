@@ -9,6 +9,9 @@ interface SongDao {
     @Query("SELECT * FROM songs WHERE isTrashed = 0 ORDER BY updatedAt DESC")
     fun getAllActiveSongs(): Flow<List<SongEntity>>
 
+    @Query("SELECT * FROM songs WHERE isTrashed = 0 ORDER BY updatedAt DESC")
+    suspend fun getAllActiveSongsOnce(): List<SongEntity>
+
     @Query("SELECT * FROM songs WHERE isTrashed = 0 AND isKept = 1 ORDER BY updatedAt DESC")
     fun getKeptSongs(): Flow<List<SongEntity>>
 

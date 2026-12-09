@@ -59,6 +59,7 @@ class MainActivity : ComponentActivity() {
                 val isSessionActive by viewModel.isSessionActive.collectAsState()
                 val autoResetAt3Am by viewModel.autoResetAt3Am.collectAsState()
                 val selectedMachine by viewModel.selectedMachine.collectAsState()
+                val seedSyncNotice by viewModel.seedSyncNotice.collectAsState()
 
                 var currentTab by remember { mutableStateOf(BottomTab.HOME) }
                 var activeSingingSong by remember { mutableStateOf<SongEntity?>(null) }
@@ -84,6 +85,31 @@ class MainActivity : ComponentActivity() {
                             Toast.LENGTH_LONG
                         ).show()
                     }
+                }
+
+                // アップデートに伴う人気曲追加 ＆ 既存データ自動移行の通知
+                LaunchedEffect(seedSyncNotice) {
+                    val notice = seedSyncNotice ?: return@LaunchedEffect
+                    activeSingingSong?.let { current ->
+                        notice.migratedIdMap[current.id]?.let { migrated ->
+                            activeSingingSong = migrated
+                        }
+                    }
+                    val message = buildString {
+                        append("人気曲データを更新しました")
+                        val details = mutableListOf<String>()
+                        if (notice.addedCount > 0) details.add("新規${notice.addedCount}曲")
+                        if (notice.migratedSongsCount > 0) {
+                            details.add("記録移行${notice.migratedSongsCount}曲")
+                        }
+                        if (details.isNotEmpty()) {
+                            append(" (")
+                            append(details.joinToString(" / "))
+                            append(")")
+                        }
+                    }
+                    Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
+                    viewModel.clearSeedSyncNotice()
                 }
 
                 // セッション未開始かつ閲覧モードでもない場合は「Start Karaoke」画面を表示
@@ -235,10 +261,25 @@ class MainActivity : ComponentActivity() {
                                         showFinishDialog = true
                                     },
                                     onSeedPopularSongs = {
-                                        viewModel.seedPopularRankingSongs { added ->
+                                        viewModel.seedPopularRankingSongs { result ->
+                                            activeSingingSong?.let { current ->
+                                                result.migratedIdMap[current.id]?.let { migrated ->
+                                                    activeSingingSong = migrated
+                                                }
+                                            }
+                                            val message = when {
+                                                result.addedCount > 0 && result.migratedSongsCount > 0 ->
+                                                    "人気曲を追加(${result.addedCount}曲)・既存記録を移行(${result.migratedSongsCount}曲)しました"
+                                                result.migratedSongsCount > 0 ->
+                                                    "既存の登録データ・記録を人気曲データへ移行しました (${result.migratedSongsCount}曲)"
+                                                result.addedCount > 0 ->
+                                                    "カラオケ人気曲をライブラリに追加しました (${result.addedCount}曲)"
+                                                else ->
+                                                    "すべての人気曲は最新の状態です"
+                                            }
                                             Toast.makeText(
                                                 this@MainActivity,
-                                                "カラオケ人気曲をライブラリに追加しました (${added}曲)",
+                                                message,
                                                 Toast.LENGTH_SHORT
                                             ).show()
                                         }

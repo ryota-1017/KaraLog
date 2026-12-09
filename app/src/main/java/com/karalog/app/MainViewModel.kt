@@ -4,11 +4,13 @@ import android.content.SharedPreferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.karalog.app.data.local.PopularSongsSeed
 import com.karalog.app.data.local.entity.SingingRecordEntity
 import com.karalog.app.data.local.entity.SongEntity
 import com.karalog.app.data.model.SingingRecordWithSong
 import com.karalog.app.data.model.SongWithStats
 import com.karalog.app.data.repository.KaraLogRepository
+import com.karalog.app.data.repository.SeedSyncResult
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.util.Calendar
@@ -25,6 +27,7 @@ class MainViewModel(
         const val KEY_SELECTED_MACHINE = "key_selected_machine"
         const val KEY_AUTO_RESET_3AM = "key_auto_reset_3am"
         const val KEY_THEME_MODE = "key_theme_mode"
+        const val KEY_APPLIED_SEED_VERSION = "key_applied_seed_version"
     }
 
     val songsWithStats = repository.songsWithStatsFlow.stateIn(
@@ -71,14 +74,41 @@ class MainViewModel(
     )
     val themeMode: StateFlow<String> = _themeMode.asStateFlow()
 
+    private val _seedSyncNotice = MutableStateFlow<SeedSyncResult?>(null)
+    val seedSyncNotice: StateFlow<SeedSyncResult?> = _seedSyncNotice.asStateFlow()
+
     init {
         // 深夜3時自動リセットのチェック
         check3AmAutoReset()
 
-        // カラオケ人気定番曲の自動シード
+        // アップデート時の人気曲追加 ＆ 既存ユーザー登録データの自動移行
         viewModelScope.launch {
-            repository.seedPopularSongsIfNeeded(force = false)
+            val appliedVersion = prefs?.getInt(KEY_APPLIED_SEED_VERSION, 0) ?: 0
+            if (appliedVersion < PopularSongsSeed.SEED_VERSION) {
+                val result = repository.syncPopularSongs(
+                    seedSongs = PopularSongsSeed.POPULAR_RANKING_SONGS,
+                    force = true
+                )
+                applyMigratedSongsToQueue(result.migratedIdMap)
+                prefs?.edit()?.putInt(KEY_APPLIED_SEED_VERSION, PopularSongsSeed.SEED_VERSION)?.apply()
+
+                if (result.migratedSongsCount > 0 || (appliedVersion > 0 && result.hasChanges)) {
+                    _seedSyncNotice.value = result
+                }
+            }
         }
+    }
+
+    fun clearSeedSyncNotice() {
+        _seedSyncNotice.value = null
+    }
+
+    private fun applyMigratedSongsToQueue(migratedIdMap: Map<Long, SongEntity>) {
+        if (migratedIdMap.isEmpty()) return
+        val updatedQueue = _reservedQueue.value
+            .map { queued -> migratedIdMap[queued.id] ?: queued }
+            .distinctBy { it.id }
+        _reservedQueue.value = updatedQueue
     }
 
     fun setThemeMode(mode: String) {
@@ -198,10 +228,15 @@ class MainViewModel(
         return startYear != nowYear || startDay != nowDay
     }
 
-    fun seedPopularRankingSongs(onDone: (Int) -> Unit = {}) {
+    fun seedPopularRankingSongs(onDone: (SeedSyncResult) -> Unit = {}) {
         viewModelScope.launch {
-            val count = repository.seedPopularSongsIfNeeded(force = true)
-            onDone(count)
+            val result = repository.syncPopularSongs(
+                seedSongs = PopularSongsSeed.POPULAR_RANKING_SONGS,
+                force = true
+            )
+            applyMigratedSongsToQueue(result.migratedIdMap)
+            prefs?.edit()?.putInt(KEY_APPLIED_SEED_VERSION, PopularSongsSeed.SEED_VERSION)?.apply()
+            onDone(result)
         }
     }
 

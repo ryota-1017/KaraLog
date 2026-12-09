@@ -27,6 +27,12 @@ interface SingingRecordDao {
     @Query("UPDATE singing_records SET isTrashed = 0 WHERE id = :id")
     suspend fun restoreFromTrash(id: Long)
 
+    @Query("SELECT COUNT(*) FROM singing_records WHERE songId = :songId")
+    suspend fun countRecordsForSong(songId: Long): Int
+
+    @Query("UPDATE singing_records SET songId = :toSongId WHERE songId = :fromSongId")
+    suspend fun migrateSongId(fromSongId: Long, toSongId: Long): Int
+
     @Query("DELETE FROM singing_records WHERE id = :id")
     suspend fun deletePermanently(id: Long)
 

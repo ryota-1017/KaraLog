@@ -3,6 +3,13 @@ package com.karalog.app.data.local
 import com.karalog.app.data.local.entity.SongEntity
 
 object PopularSongsSeed {
+    /**
+     * プリセット曲リストのバージョン。
+     * アップデートで曲を追加・更新するたびに +1 すると、
+     * 既存ユーザーの端末で自動的に新曲が追加され、既存の登録データ・歌唱記録が移行されます。
+     */
+    const val SEED_VERSION = 2
+
     val POPULAR_RANKING_SONGS = listOf(
         SongEntity(
             title = "怪獣の花唄",
