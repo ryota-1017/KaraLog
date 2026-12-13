@@ -40,9 +40,9 @@ class SongMatchingHelperTest {
     }
 
     @Test
-    fun popularSongsSeed_hasNoDuplicatesAndContains3000Songs() {
+    fun popularSongsSeed_hasNoDuplicatesAndContains3500Songs() {
         val seeds = PopularSongsSeed.POPULAR_RANKING_SONGS
-        assertEquals(3000, seeds.size)
+        assertEquals(3500, seeds.size)
 
         val seen = mutableSetOf<Pair<String, String>>()
         val duplicates = mutableListOf<String>()

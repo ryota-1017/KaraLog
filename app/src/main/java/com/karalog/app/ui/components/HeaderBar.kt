@@ -17,7 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,7 +43,7 @@ fun HeaderBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            // Premium Studio Brand Pill with Indigo-Violet Waveform Emblem
+            // Minimal Monochrome Brand Pill
             Surface(
                 shape = RoundedCornerShape(22.dp),
                 color = CardBg,
@@ -60,13 +59,13 @@ fun HeaderBar(
                         modifier = Modifier
                             .size(28.dp)
                             .clip(CircleShape)
-                            .background(accentGradientBrush()),
+                            .background(TextMain),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
                             imageVector = Icons.Outlined.GraphicEq,
                             contentDescription = null,
-                            tint = Color.White,
+                            tint = BgPrimary,
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -82,9 +81,9 @@ fun HeaderBar(
                         Text(
                             text = "·LOG",
                             fontSize = 15.sp,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Light,
                             letterSpacing = 1.4.sp,
-                            color = AccentPrimary
+                            color = TextSub
                         )
                     }
                 }
@@ -95,12 +94,12 @@ fun HeaderBar(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                // ライブラリ閲覧中：Startボタン（カラオケを開始する）
+                // ライブラリ閲覧中：Startボタン
                 if (onStartClick != null) {
                     Surface(
                         shape = RoundedCornerShape(19.dp),
-                        color = AccentPrimary,
-                        shadowElevation = 3.dp,
+                        color = TextMain,
+                        shadowElevation = 2.dp,
                         modifier = Modifier.height(38.dp),
                         onClick = onStartClick
                     ) {
@@ -112,44 +111,46 @@ fun HeaderBar(
                             Icon(
                                 imageVector = Icons.Outlined.PlayArrow,
                                 contentDescription = "カラオケを開始",
-                                tint = Color.White,
+                                tint = BgPrimary,
                                 modifier = Modifier.size(17.dp)
                             )
                             Text(
                                 text = "Start",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.White
+                                color = BgPrimary
                             )
                         }
                     }
                 }
 
-                // カラオケ中：Finishロゴボタン
+                // カラオケ中：Finishロゴボタン（呼吸パルスドット付き）
                 if (onFinishClick != null) {
                     Surface(
                         shape = RoundedCornerShape(19.dp),
-                        color = AccentRose.copy(alpha = 0.12f),
-                        border = BorderStroke(1.dp, AccentRose.copy(alpha = 0.35f)),
+                        color = CardBg,
+                        border = BorderStroke(1.dp, CardBorder),
+                        shadowElevation = 2.dp,
                         modifier = Modifier.height(38.dp),
                         onClick = onFinishClick
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 11.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            horizontalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
+                            PulseDot(color = TextMain, sizeDp = 5.dp)
                             Icon(
                                 imageVector = Icons.Outlined.StopCircle,
                                 contentDescription = "カラオケを終了",
-                                tint = AccentRose,
-                                modifier = Modifier.size(17.dp)
+                                tint = TextMain,
+                                modifier = Modifier.size(16.dp)
                             )
                             Text(
                                 text = "Finish",
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                color = AccentRose
+                                color = TextMain
                             )
                         }
                     }

@@ -31,45 +31,51 @@ data class AppColors(
     val isDark: Boolean
 )
 
+/**
+ * 落ち着いた白・グレー・黒基調のクワイエット・モノトーンパレット（Light）
+ */
 val LightColors = AppColors(
-    bgPrimary = Color(0xFFF4F6FB),        // Crisp cool-tinted studio canvas
-    bgSecondary = Color(0xFFE9EDF6),      // Soft elevated chip surface
-    borderLight = Color(0xFFDDE3EF),      // Subtle contour border
-    textMain = Color(0xFF121521),         // Deep obsidian slate
-    textSub = Color(0xFF646E82),          // Refined muted slate
-    iconInactive = Color(0xFF8A94A8),
-    iconActive = Color(0xFF121521),
+    bgPrimary = Color(0xFFF5F5F7),        // Soft gallery off-white
+    bgSecondary = Color(0xFFEBECEF),      // Refined light warm-gray
+    borderLight = Color(0xFFDFDFE4),      // Subtle hair-line gray
+    textMain = Color(0xFF141517),         // Deep ink charcoal
+    textSub = Color(0xFF6B6E75),          // Calm neutral gray
+    iconInactive = Color(0xFF8E9199),
+    iconActive = Color(0xFF141517),
     cardBg = Color(0xFFFFFFFF),           // Pure crisp white card
-    cardBorder = Color(0x140E1528),       // Ultra-clean subtle rim
+    cardBorder = Color(0x14000000),       // Whisper-thin outline
     surfaceElevated = Color(0xFFFFFFFF),
-    shadowColor = Color(0x1412182B),      // Soft ambient shadow
-    accentPrimary = Color(0xFF5558F5),    // Studio Indigo
-    accentSecondary = Color(0xFF8B5CF6),  // Electric Violet
-    accentSoft = Color(0x175558F5),       // Soft Indigo tint
-    accentGold = Color(0xFFD97706),       // Rich Score Gold
-    accentRose = Color(0xFFE11D48),       // Vibrant Keep Rose
-    accentEmerald = Color(0xFF059669),    // Fresh Active Emerald
+    shadowColor = Color(0x12000000),      // Gentle ambient shadow
+    accentPrimary = Color(0xFF1C1E22),    // Deep Graphite (Primary Monochrome)
+    accentSecondary = Color(0xFF4B4F58),  // Cool Slate Gray
+    accentSoft = Color(0x121C1E22),       // Soft Graphite tint
+    accentGold = Color(0xFF4A4D55),       // Muted Pewter (restrained highlight)
+    accentRose = Color(0xFF2B2D33),       // Deep Charcoal (restrained keep/action)
+    accentEmerald = Color(0xFF3A3D45),    // Slate Charcoal
     isDark = false
 )
 
+/**
+ * 落ち着いた漆黒・チャコール・シルバー基調のクワイエット・モノトーンパレット（Dark）
+ */
 val DarkColors = AppColors(
-    bgPrimary = Color(0xFF08090D),        // Deep studio obsidian black
-    bgSecondary = Color(0xFF151822),      // Rich deep slate surface
-    borderLight = Color(0xFF252A3A),      // Sleek border line
-    textMain = Color(0xFFF8FAFC),         // Crisp bright white
-    textSub = Color(0xFF94A0B8),          // Metallic cool silver
-    iconInactive = Color(0xFF6B7489),
-    iconActive = Color(0xFFFFFFFF),
-    cardBg = Color(0xFF12151E),           // Elevated 3D dark studio card
-    cardBorder = Color(0x1FFFFFFF),       // Subtle rim light border
-    surfaceElevated = Color(0xFF1B202E),  // Top pop surface
-    shadowColor = Color(0x80000000),      // Deep rich shadow
-    accentPrimary = Color(0xFF818CF8),    // Luminous Indigo
-    accentSecondary = Color(0xFFA78BFA),  // Soft Neon Violet
-    accentSoft = Color(0x26818CF8),       // Translucent Indigo glow
-    accentGold = Color(0xFFFBBF24),       // Glowing Score Gold
-    accentRose = Color(0xFFFB7185),       // Luminous Rose
-    accentEmerald = Color(0xFF34D399),    // Glowing Emerald
+    bgPrimary = Color(0xFF0A0A0C),        // Deep matte obsidian
+    bgSecondary = Color(0xFF16171B),      // Rich dark charcoal
+    borderLight = Color(0xFF26282E),      // Sleek dark gray line
+    textMain = Color(0xFFF4F5F7),         // Crisp off-white
+    textSub = Color(0xFF9498A2),          // Calm metallic gray
+    iconInactive = Color(0xFF6E727C),
+    iconActive = Color(0xFFF4F5F7),
+    cardBg = Color(0xFF131418),           // Elevated matte dark card
+    cardBorder = Color(0x1CFFFFFF),       // Subtle rim light
+    surfaceElevated = Color(0xFF1D1F25),  // Elevated modal surface
+    shadowColor = Color(0x7A000000),      // Deep studio shadow
+    accentPrimary = Color(0xFFF2F3F5),    // Crisp Silver-White (Primary Monochrome)
+    accentSecondary = Color(0xFFB4B8C2),  // Brushed Silver
+    accentSoft = Color(0x1FFFFFFF),       // Translucent white tint
+    accentGold = Color(0xFFD4D7DF),       // Brushed Platinum
+    accentRose = Color(0xFFE4E6EC),       // Soft Ivory
+    accentEmerald = Color(0xFFC8CCD4),    // Cool Silver
     isDark = true
 )
 
@@ -96,51 +102,50 @@ val AccentEmerald: Color @Composable get() = LocalAppColors.current.accentEmeral
 val IsDarkTheme: Boolean @Composable get() = LocalAppColors.current.isDark
 
 /**
- * ジャンルに応じた美しいグラデーションペア（ジャケット風アートワーク用）を返す。
+ * ジャンルごとに微妙にニュアンスを変えた落ち着いたモノトーン・スレートグラデーション。
+ * 派手な原色を使わず、白・グレー・黒の階調で洗練された統一感を保つ。
  */
 fun genreGradientColors(genre: String): Pair<Color, Color> {
     return when {
-        genre.contains("J-POP", ignoreCase = true) -> Color(0xFF4F46E5) to Color(0xFF7C3AED)
-        genre.contains("ロック") -> Color(0xFFDC2626) to Color(0xFFEA580C)
-        genre.contains("バラード") -> Color(0xFF2563EB) to Color(0xFF06B6D4)
-        genre.contains("アニソン") || genre.contains("特撮") -> Color(0xFF7C3AED) to Color(0xFFEC4899)
-        genre.contains("ボカロ") -> Color(0xFF0891B2) to Color(0xFF10B981)
-        genre.contains("K-POP", ignoreCase = true) -> Color(0xFFEC4899) to Color(0xFFF43F5E)
-        genre.contains("洋楽") -> Color(0xFFD97706) to Color(0xFFF59E0B)
-        genre.contains("ヒップホップ") || genre.contains("レゲエ") -> Color(0xFFEA580C) to Color(0xFFEAB308)
-        genre.contains("アイドル") -> Color(0xFFDB2777) to Color(0xFFA855F7)
-        genre.contains("VTuber", ignoreCase = true) -> Color(0xFF0284C7) to Color(0xFF6366F1)
-        genre.contains("シティポップ") -> Color(0xFF9333EA) to Color(0xFF3B82F6)
-        genre.contains("ディズニー") || genre.contains("ジブリ") -> Color(0xFF059669) to Color(0xFF0EA5E9)
-        genre.contains("昭和") || genre.contains("演歌") -> Color(0xFFB45309) to Color(0xFFD97706)
-        genre.contains("デュエット") -> Color(0xFFE11D48) to Color(0xFF8B5CF6)
-        else -> Color(0xFF334155) to Color(0xFF475569)
+        genre.contains("J-POP", ignoreCase = true) -> Color(0xFF26282E) to Color(0xFF3E414A)
+        genre.contains("ロック") -> Color(0xFF1A1B1F) to Color(0xFF34363D)
+        genre.contains("バラード") -> Color(0xFF32363F) to Color(0xFF4F5461)
+        genre.contains("アニソン") || genre.contains("特撮") -> Color(0xFF2C2D36) to Color(0xFF474957)
+        genre.contains("ボカロ") -> Color(0xFF252A2E) to Color(0xFF414950)
+        genre.contains("K-POP", ignoreCase = true) -> Color(0xFF2E2A2E) to Color(0xFF4C464C)
+        genre.contains("洋楽") -> Color(0xFF2D2B28) to Color(0xFF4A4741)
+        genre.contains("ヒップホップ") || genre.contains("レゲエ") -> Color(0xFF18181B) to Color(0xFF323238)
+        genre.contains("アイドル") -> Color(0xFF36343A) to Color(0xFF54515B)
+        genre.contains("VTuber", ignoreCase = true) -> Color(0xFF272B33) to Color(0xFF444A57)
+        genre.contains("シティポップ") -> Color(0xFF2A2E35) to Color(0xFF494F5B)
+        genre.contains("ディズニー") || genre.contains("ジブリ") -> Color(0xFF282F2D) to Color(0xFF444F4C)
+        genre.contains("昭和") || genre.contains("演歌") -> Color(0xFF2E2B27) to Color(0xFF4A453F)
+        genre.contains("デュエット") -> Color(0xFF332F32) to Color(0xFF524C50)
+        else -> Color(0xFF2B2D33) to Color(0xFF464952)
     }
 }
 
 @Composable
 fun accentGradientBrush(): Brush {
+    val isDark = IsDarkTheme
     return Brush.linearGradient(
-        colors = listOf(AccentPrimary, AccentSecondary)
+        colors = if (isDark) {
+            listOf(Color(0xFFF4F5F7), Color(0xFFC5C9D2))
+        } else {
+            listOf(Color(0xFF22242A), Color(0xFF111216))
+        }
     )
 }
 
-// 3D Dimensional Gradient Helpers
 @Composable
 fun card3dGradient(isDark: Boolean): Brush {
     return if (isDark) {
         Brush.verticalGradient(
-            colors = listOf(
-                Color(0xFF1A1F2E),
-                Color(0xFF11141E)
-            )
+            colors = listOf(Color(0xFF1A1C22), Color(0xFF121317))
         )
     } else {
         Brush.verticalGradient(
-            colors = listOf(
-                Color(0xFFFFFFFF),
-                Color(0xFFF7F9FD)
-            )
+            colors = listOf(Color(0xFFFFFFFF), Color(0xFFF6F6F9))
         )
     }
 }
@@ -149,17 +154,11 @@ fun card3dGradient(isDark: Boolean): Brush {
 fun button3dGradient(isDark: Boolean): Brush {
     return if (isDark) {
         Brush.verticalGradient(
-            colors = listOf(
-                Color(0xFF818CF8),
-                Color(0xFF6366F1)
-            )
+            colors = listOf(Color(0xFFF4F5F7), Color(0xFFD8DBE2))
         )
     } else {
         Brush.verticalGradient(
-            colors = listOf(
-                Color(0xFF5558F5),
-                Color(0xFF4338CA)
-            )
+            colors = listOf(Color(0xFF23252B), Color(0xFF111216))
         )
     }
 }
@@ -169,13 +168,13 @@ val MidnightBlack: Color @Composable get() = BgPrimary
 val SurfaceDark: Color @Composable get() = CardBg
 val SurfaceVariantDark: Color @Composable get() = BgSecondary
 val OutlineDark: Color @Composable get() = BorderLight
-val NeonCyan: Color @Composable get() = AccentPrimary
-val NeonCyanDark: Color @Composable get() = AccentPrimary
-val VibrantBlue: Color @Composable get() = AccentPrimary
-val VibrantPurple: Color @Composable get() = AccentSecondary
-val SuccessGreen: Color @Composable get() = AccentEmerald
-val AmberStar: Color @Composable get() = AccentGold
-val CoralRed: Color @Composable get() = AccentRose
+val NeonCyan: Color @Composable get() = TextMain
+val NeonCyanDark: Color @Composable get() = TextMain
+val VibrantBlue: Color @Composable get() = TextMain
+val VibrantPurple: Color @Composable get() = TextMain
+val SuccessGreen: Color @Composable get() = TextMain
+val AmberStar: Color @Composable get() = TextMain
+val CoralRed: Color @Composable get() = TextSub
 
 @Composable
 fun KaraLogTheme(
@@ -186,8 +185,8 @@ fun KaraLogTheme(
 
     val colorScheme = if (darkTheme) {
         darkColorScheme(
-            primary = colors.accentPrimary,
-            onPrimary = Color.White,
+            primary = colors.textMain,
+            onPrimary = colors.bgPrimary,
             secondary = colors.accentSecondary,
             background = colors.bgPrimary,
             onBackground = colors.textMain,
@@ -199,8 +198,8 @@ fun KaraLogTheme(
         )
     } else {
         lightColorScheme(
-            primary = colors.accentPrimary,
-            onPrimary = Color.White,
+            primary = colors.textMain,
+            onPrimary = colors.bgPrimary,
             secondary = colors.accentSecondary,
             background = colors.bgPrimary,
             onBackground = colors.textMain,

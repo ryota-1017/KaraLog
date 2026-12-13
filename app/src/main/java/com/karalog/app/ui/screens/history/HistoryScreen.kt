@@ -89,7 +89,7 @@ fun HistoryScreen(
                     val isSel = selectedTab == tabCode
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = if (isSel) AccentPrimary else CardBg,
+                        color = if (isSel) TextMain else CardBg,
                         border = if (isSel) null else BorderStroke(1.dp, CardBorder),
                         shadowElevation = if (isSel) 2.dp else 1.dp,
                         onClick = { selectedTab = tabCode }
@@ -97,7 +97,7 @@ fun HistoryScreen(
                         Text(
                             text = label,
                             fontSize = 12.sp,
-                            color = if (isSel) Color.White else TextSub,
+                            color = if (isSel) BgPrimary else TextSub,
                             fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                         )
@@ -108,8 +108,8 @@ fun HistoryScreen(
             if (selectedTab == "SESSION" && displayedRecords.isNotEmpty()) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = AccentSoft,
-                    border = BorderStroke(1.dp, AccentPrimary.copy(alpha = 0.35f)),
+                    color = CardBg,
+                    border = BorderStroke(1.dp, CardBorder),
                     onClick = {
                         ShareCardHelper.generateAndShareSetlist(
                             context = context,
@@ -123,8 +123,8 @@ fun HistoryScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Icon(Icons.Default.Share, contentDescription = null, tint = AccentPrimary, modifier = Modifier.size(13.dp))
-                        Text("セトリ共有", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = AccentPrimary)
+                        Icon(Icons.Default.Share, contentDescription = null, tint = TextMain, modifier = Modifier.size(13.dp))
+                        Text("セトリ共有", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextMain)
                     }
                 }
             }
@@ -169,7 +169,7 @@ fun HistoryScreen(
                 val isSel = historyFilter == code
                 Surface(
                     shape = RoundedCornerShape(12.dp),
-                    color = if (isSel) AccentPrimary else BgSecondary,
+                    color = if (isSel) TextMain else BgSecondary,
                     border = if (isSel) null else BorderStroke(1.dp, CardBorder),
                     onClick = { historyFilter = code }
                 ) {
@@ -177,7 +177,7 @@ fun HistoryScreen(
                         text = label,
                         fontSize = 10.sp,
                         fontWeight = if (isSel) FontWeight.Bold else FontWeight.Medium,
-                        color = if (isSel) Color.White else TextSub,
+                        color = if (isSel) BgPrimary else TextSub,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
                     )
                 }

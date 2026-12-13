@@ -13,8 +13,8 @@ android {
         applicationId = "com.karalog.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 28
-        versionName = "3.3.0"
+        versionCode = 29
+        versionName = "3.4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
