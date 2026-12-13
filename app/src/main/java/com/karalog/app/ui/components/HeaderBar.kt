@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.StopCircle
 import androidx.compose.material.icons.outlined.Tune
@@ -25,6 +26,9 @@ import com.karalog.app.ui.theme.*
 @Composable
 fun HeaderBar(
     onFilterClick: () -> Unit,
+    onHomeClick: () -> Unit = {},
+    isHomeActive: Boolean = true,
+    onCommandPaletteClick: () -> Unit = {},
     onFinishClick: (() -> Unit)? = null,
     onStartClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
@@ -43,12 +47,13 @@ fun HeaderBar(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            // Minimal Monochrome Brand Pill
+            // Minimal Monochrome Brand Pill (タップでクイックコマンドパレットを起動)
             Surface(
                 shape = RoundedCornerShape(22.dp),
                 color = CardBg,
                 border = BorderStroke(1.dp, CardBorder),
-                shadowElevation = 2.dp
+                shadowElevation = 2.dp,
+                onClick = onCommandPaletteClick
             ) {
                 Row(
                     modifier = Modifier.padding(start = 6.dp, end = 14.dp, top = 5.dp, bottom = 5.dp),
@@ -156,13 +161,32 @@ fun HeaderBar(
                     }
                 }
 
+                // ホームに戻るボタン（右上常設・どの画面からでも1タップでホームへ）
+                Surface(
+                    shape = CircleShape,
+                    color = if (isHomeActive) TextMain else CardBg,
+                    border = if (isHomeActive) null else BorderStroke(1.dp, CardBorder),
+                    shadowElevation = 2.dp,
+                    modifier = Modifier.size(40.dp),
+                    onClick = onHomeClick
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = Icons.Outlined.Home,
+                            contentDescription = "ホームに戻る",
+                            tint = if (isHomeActive) BgPrimary else TextMain,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                }
+
                 // 設定ボタン
                 Surface(
                     shape = CircleShape,
                     color = CardBg,
                     border = BorderStroke(1.dp, CardBorder),
                     shadowElevation = 2.dp,
-                    modifier = Modifier.size(38.dp),
+                    modifier = Modifier.size(40.dp),
                     onClick = onFilterClick
                 ) {
                     Box(contentAlignment = Alignment.Center) {

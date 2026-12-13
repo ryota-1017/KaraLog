@@ -66,6 +66,7 @@ class MainActivity : ComponentActivity() {
                 var showScoreInputSheet by remember { mutableStateOf(false) }
                 var scoreResultData by remember { mutableStateOf<ScoreResultData?>(null) }
                 var showFinishDialog by remember { mutableStateOf(false) }
+                var showCommandPalette by remember { mutableStateOf(false) }
                 var isBrowsingLibrary by remember { mutableStateOf(false) }
                 var currentMachine by remember { mutableStateOf(selectedMachine) }
                 var currentKeyOffset by remember { mutableStateOf(0) }
@@ -133,6 +134,13 @@ class MainActivity : ComponentActivity() {
                             HeaderBar(
                                 onFilterClick = {
                                     currentTab = BottomTab.SETTINGS
+                                },
+                                onHomeClick = {
+                                    currentTab = BottomTab.HOME
+                                },
+                                isHomeActive = currentTab == BottomTab.HOME,
+                                onCommandPaletteClick = {
+                                    showCommandPalette = true
                                 },
                                 onFinishClick = if (isSessionActive) {
                                     { showFinishDialog = true }
@@ -373,6 +381,38 @@ class MainActivity : ComponentActivity() {
                                             "おつかれさまでした！カラオケを終了しました",
                                             Toast.LENGTH_SHORT
                                         ).show()
+                                    }
+                                )
+                            }
+
+                            // クイックコマンドパレット（cmdk風）
+                            if (showCommandPalette) {
+                                QuickCommandPaletteDialog(
+                                    songs = songsWithStats,
+                                    isSessionActive = isSessionActive,
+                                    onDismiss = { showCommandPalette = false },
+                                    onGoHome = { currentTab = BottomTab.HOME },
+                                    onGoSearch = { currentTab = BottomTab.SEARCH },
+                                    onGoHistory = { currentTab = BottomTab.HISTORY },
+                                    onGoSettings = { currentTab = BottomTab.SETTINGS },
+                                    onStartOrFinish = {
+                                        if (isSessionActive) {
+                                            showFinishDialog = true
+                                        } else {
+                                            isBrowsingLibrary = false
+                                        }
+                                    },
+                                    onSelectSongToSing = { song ->
+                                        activeSingingSong = song
+                                        currentKeyOffset = song.defaultKey
+                                        currentTab = BottomTab.SING
+                                    },
+                                    onRandomSing = {
+                                        songsWithStats.randomOrNull()?.song?.let { picked ->
+                                            activeSingingSong = picked
+                                            currentKeyOffset = picked.defaultKey
+                                            currentTab = BottomTab.SING
+                                        }
                                     }
                                 )
                             }

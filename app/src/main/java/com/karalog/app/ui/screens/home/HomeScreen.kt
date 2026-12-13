@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -29,6 +31,7 @@ import com.karalog.app.data.local.entity.SongEntity
 import com.karalog.app.data.model.SingingRecordWithSong
 import com.karalog.app.data.model.SongWithStats
 import com.karalog.app.ui.components.AnimatedIntTicker
+import com.karalog.app.ui.components.AtmosphericGlassCard
 import com.karalog.app.ui.components.SongArtworkBadge
 import com.karalog.app.ui.components.SongCard
 import com.karalog.app.ui.components.StoriesActionTray
@@ -63,17 +66,14 @@ fun HomeScreen(
             .background(BgPrimary),
         contentPadding = PaddingValues(bottom = 90.dp)
     ) {
-        // 0. Quiet Monochrome Studio Dashboard Hero Card (ナンバーティッカー付き)
+        // 0. Quiet Atmospheric Glass Studio Dashboard Hero Card (ナンバーティッカー付き)
         item {
-            val isDark = IsDarkTheme
             val bestScore = rankingRecords.maxOfOrNull { it.record.score }
             val bestScoreStr = bestScore?.let { String.format("%.1f", it) } ?: "-"
 
-            Surface(
-                shape = RoundedCornerShape(24.dp),
-                color = CardBg,
-                border = BorderStroke(1.dp, CardBorder),
-                shadowElevation = 3.dp,
+            AtmosphericGlassCard(
+                cornerRadius = 24.dp,
+                elevation = 3.dp,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 6.dp)
@@ -81,7 +81,6 @@ fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(card3dGradient(isDark))
                         .padding(horizontal = 18.dp, vertical = 16.dp)
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -173,7 +172,137 @@ fun HomeScreen(
                 onHistoryClick = onBestClick,
                 onAddClick = onAddClick
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(6.dp))
+        }
+
+        // 1.5 Embla Carousel インスパイア：スワイプ式ピックアップ・カルーセル
+        val carouselSongs = (keptSongs + recommendedSongs).distinctBy { it.song.id }.take(8)
+        if (carouselSongs.size >= 2) {
+            item {
+                val pagerState = rememberPagerState(pageCount = { carouselSongs.size })
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 18.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "PICKUP CAROUSEL",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.4.sp,
+                            color = TextSub
+                        )
+                        Text(
+                            text = "${pagerState.currentPage + 1} / ${carouselSongs.size}",
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Monospace,
+                            color = TextSub
+                        )
+                    }
+
+                    HorizontalPager(
+                        state = pagerState,
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        pageSpacing = 10.dp,
+                        modifier = Modifier.fillMaxWidth()
+                    ) { page ->
+                        val item = carouselSongs[page]
+                        val song = item.song
+                        AtmosphericGlassCard(
+                            cornerRadius = 20.dp,
+                            elevation = 2.dp,
+                            onClick = { onSongClick(song) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                SongArtworkBadge(
+                                    title = song.title,
+                                    genre = song.genre,
+                                    sizeDp = 46
+                                )
+                                Spacer(modifier = Modifier.width(12.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = song.title,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextMain,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    Text(
+                                        text = song.artist.ifEmpty { song.genre },
+                                        fontSize = 11.sp,
+                                        color = TextSub,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(8.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Surface(
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = BgSecondary,
+                                        border = BorderStroke(1.dp, CardBorder),
+                                        onClick = { onAddToQueue(song) }
+                                    ) {
+                                        Text(
+                                            text = "予約",
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = TextMain,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                        )
+                                    }
+                                    Surface(
+                                        shape = RoundedCornerShape(12.dp),
+                                        color = TextMain,
+                                        onClick = { onSingClick(song) }
+                                    ) {
+                                        Text(
+                                            text = "歌う",
+                                            fontSize = 11.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = BgPrimary,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // ページインジケータードット
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp, bottom = 6.dp),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        repeat(carouselSongs.size) { i ->
+                            val isSelected = pagerState.currentPage == i
+                            Box(
+                                modifier = Modifier
+                                    .padding(horizontal = 3.dp)
+                                    .height(4.dp)
+                                    .width(if (isSelected) 16.dp else 5.dp)
+                                    .clip(RoundedCornerShape(2.dp))
+                                    .background(if (isSelected) TextMain else CardBorder)
+                            )
+                        }
+                    }
+                }
+            }
         }
 
         // 2. 🎤 予約ストックリスト（順番入れ替え可能！）

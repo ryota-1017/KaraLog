@@ -25,6 +25,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.karalog.app.data.model.SingingRecordWithSong
+import com.karalog.app.ui.components.AtmosphericGlassCard
+import com.karalog.app.ui.components.ScoreTrendChart
 import com.karalog.app.ui.theme.*
 import com.karalog.app.util.ShareCardHelper
 import java.text.SimpleDateFormat
@@ -184,15 +186,13 @@ fun HistoryScreen(
             }
         }
 
-        // Summary Header Card (Rounded 3D Card)
-        Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = CardBg,
-            shadowElevation = 2.dp,
+        // Summary Header Card (Atmospheric Glass)
+        AtmosphericGlassCard(
+            cornerRadius = 20.dp,
+            elevation = 2.dp,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 6.dp)
-                .border(1.dp, CardBorder, RoundedCornerShape(20.dp))
         ) {
             Row(
                 modifier = Modifier
@@ -218,6 +218,11 @@ fun HistoryScreen(
                     }
                 }
             }
+        }
+
+        // Recharts インスパイア：スコア推移インタラクティブグラフ
+        if (displayedRecords.size >= 2) {
+            ScoreTrendChart(records = displayedRecords)
         }
 
         // MVP Song Banner (Rounded 3D Pill Banner)
